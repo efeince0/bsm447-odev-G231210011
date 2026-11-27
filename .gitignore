@@ -39,3 +39,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# yapay zeka / kişisel notlar (repoya girmesin)
+CLAUDE.md
+PLAN.md
+AGENTS.md
+.claude/
