@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { magRengi, zamanOnce } from '../utils';
 
 // Liste ekranı - Kandilli API'den çekilen depremlerin listelendiği ekran
 export default function ListeEkrani() {
@@ -22,10 +23,15 @@ export default function ListeEkrani() {
         data={depremler}
         keyExtractor={item => item.earthquake_id}
         renderItem={({ item }) => (
-          // Tek satır görünümü: başlık solda, büyüklük (mag) sağda
+          // Tek satır: solda başlık ve geçen süre, sağda renkli büyüklük rozeti
           <View style={styles.satir}>
-            <Text style={styles.baslik}>{item.title}</Text>
-            <Text style={styles.mag}>{item.mag}</Text>
+            <View style={{ flex: 1, marginRight: 10 }}>
+              <Text style={styles.baslik}>{item.title}</Text>
+              <Text style={styles.zaman}>{zamanOnce(item.created_at)}</Text>
+            </View>
+            <View style={[styles.rozet, { backgroundColor: magRengi(item.mag) }]}>
+              <Text style={styles.mag}>{item.mag}</Text>
+            </View>
           </View>
         )}
       />
@@ -47,12 +53,21 @@ const styles = StyleSheet.create({
     borderBottomColor: '#eee',
   },
   baslik: {
-    flex: 1,
     fontSize: 15,
-    marginRight: 10,
+  },
+  zaman: {
+    fontSize: 12,
+    color: 'gray',
+    marginTop: 4,
+  },
+  rozet: {
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 6,
   },
   mag: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#fff',
   },
 });
