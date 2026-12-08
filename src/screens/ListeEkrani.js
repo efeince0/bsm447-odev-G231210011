@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TextInput, StyleSheet } from 'react-native';
 import { magRengi, zamanOnce } from '../utils';
 
 // Liste ekranı - Kandilli API'den çekilen depremlerin listelendiği ekran
 export default function ListeEkrani() {
   // API'den gelen deprem dizisini tutan state
   const [depremler, setDepremler] = useState([]);
+  // Arama kutusuna yazılan metni tutan state
+  const [arama, setArama] = useState('');
 
   // Ekran ilk açıldığında API'den son depremleri çekiyoruz
   useEffect(() => {
@@ -17,10 +19,21 @@ export default function ListeEkrani() {
       });
   }, []);
 
+  // Arama metnine göre süzme (büyük/küçük harf duyarsız, Türkçe I/İ için tr-TR)
+  const gosterilen = depremler.filter(item =>
+    item.title.toLocaleLowerCase('tr-TR').includes(arama.toLocaleLowerCase('tr-TR'))
+  );
+
   return (
     <View style={styles.container}>
+      <TextInput
+        style={styles.arama}
+        placeholder='Deprem ara...'
+        value={arama}
+        onChangeText={setArama}
+      />
       <FlatList
-        data={depremler}
+        data={gosterilen}
         keyExtractor={item => item.earthquake_id}
         renderItem={({ item }) => (
           // Tek satır: solda başlık ve geçen süre, sağda renkli büyüklük rozeti
@@ -43,6 +56,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
+  },
+  arama: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 10,
+    margin: 10,
   },
   satir: {
     flexDirection: 'row',
