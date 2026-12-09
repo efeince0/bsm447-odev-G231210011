@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, TextInput, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TextInput, Button, StyleSheet } from 'react-native';
 import { magRengi, zamanOnce } from '../utils';
 
 // Liste ekranı - Kandilli API'den çekilen depremlerin listelendiği ekran
@@ -8,6 +8,8 @@ export default function ListeEkrani() {
   const [depremler, setDepremler] = useState([]);
   // Arama kutusuna yazılan metni tutan state
   const [arama, setArama] = useState('');
+  // Sıralama yönünü tutan state: true = A→Z, başlangıç A→Z
+  const [azSira, setAzSira] = useState(true);
 
   // Ekran ilk açıldığında API'den son depremleri çekiyoruz
   useEffect(() => {
@@ -24,6 +26,11 @@ export default function ListeEkrani() {
     item.title.toLocaleLowerCase('tr-TR').includes(arama.toLocaleLowerCase('tr-TR'))
   );
 
+  // Önce süz sonra sırala, [...] ile kopya alınarak asıl dizi bozulmaz
+  const sirali = [...gosterilen].sort((a, b) =>
+    azSira ? a.title.localeCompare(b.title, 'tr') : b.title.localeCompare(a.title, 'tr')
+  );
+
   return (
     <View style={styles.container}>
       <TextInput
@@ -32,8 +39,10 @@ export default function ListeEkrani() {
         value={arama}
         onChangeText={setArama}
       />
+      {/* Sıralama düğmesi: yazı o anki sırayı gösterir, basınca yön değişir */}
+      <Button title={azSira ? 'A→Z' : 'Z→A'} onPress={() => setAzSira(!azSira)} />
       <FlatList
-        data={gosterilen}
+        data={sirali}
         keyExtractor={item => item.earthquake_id}
         renderItem={({ item }) => (
           // Tek satır: solda başlık ve geçen süre, sağda renkli büyüklük rozeti
