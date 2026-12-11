@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, TextInput, Button, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TextInput, Button, TouchableOpacity, StyleSheet } from 'react-native';
 import { magRengi, zamanOnce } from '../utils';
 
 // Liste ekranı - Kandilli API'den çekilen depremlerin listelendiği ekran
-export default function ListeEkrani() {
+export default function ListeEkrani({ navigation }) {
   // API'den gelen deprem dizisini tutan state
   const [depremler, setDepremler] = useState([]);
   // Arama kutusuna yazılan metni tutan state
@@ -45,8 +45,11 @@ export default function ListeEkrani() {
         data={sirali}
         keyExtractor={item => item.earthquake_id}
         renderItem={({ item }) => (
-          // Tek satır: solda başlık ve geçen süre, sağda renkli büyüklük rozeti
-          <View style={styles.satir}>
+          // Tek satır: dokununca seçilen deprem kaydıyla Detay ekranına gider
+          <TouchableOpacity
+            style={styles.satir}
+            onPress={() => navigation.navigate('Detay', { deprem: item })}
+          >
             <View style={{ flex: 1, marginRight: 10 }}>
               <Text style={styles.baslik}>{item.title}</Text>
               <Text style={styles.zaman}>{zamanOnce(item.created_at)}</Text>
@@ -54,7 +57,7 @@ export default function ListeEkrani() {
             <View style={[styles.rozet, { backgroundColor: magRengi(item.mag) }]}>
               <Text style={styles.mag}>{item.mag}</Text>
             </View>
-          </View>
+          </TouchableOpacity>
         )}
       />
     </View>

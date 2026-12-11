@@ -54,10 +54,11 @@ export default function App() {
           component={Sekmeler}
           options={{ headerShown: false }}
         />
-        {/* Deprem detay ekranı (Sekmelerin üstünde açılacak) */}
+        {/* Deprem detay ekranı (Sekmelerin üstünde açılacak, başlıkta kaydın adı) */}
         <Stack.Screen
           name="Detay"
           component={DetayEkrani}
+          options={({ route }) => ({ title: route.params.deprem.title })}
         />
       </Stack.Navigator>
     </NavigationContainer>
