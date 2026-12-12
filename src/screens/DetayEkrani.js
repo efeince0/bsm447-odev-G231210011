@@ -1,11 +1,29 @@
-import React from 'react';
-import { ScrollView, View, Text, StyleSheet } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { ScrollView, View, Text, Button, StyleSheet } from 'react-native';
 import { magRengi } from '../utils';
+import { kaydet, cikar, kayitliMi } from '../storage';
 
 // Detay ekranı - Seçilen depremin detaylarını route.params üzerinden gösterir
 export default function DetayEkrani({ route }) {
   // Liste ekranından gönderilen deprem kaydı
   const deprem = route.params.deprem;
+  const [kayitli, setKayitli] = useState(false);
+
+  // Ekran açıldığında bu deprem kayıtlı mı kontrol et
+  useEffect(() => {
+    kayitliMi(deprem.earthquake_id).then(setKayitli);
+  }, []);
+
+  // Düğmeye basılınca kayıtlıysa çıkar, değilse kaydet
+  async function dugmeyeBasildi() {
+    if (kayitli) {
+      await cikar(deprem.earthquake_id);
+      setKayitli(false);
+    } else {
+      await kaydet(deprem);
+      setKayitli(true);
+    }
+  }
 
   return (
     <ScrollView style={styles.container}>
@@ -24,6 +42,11 @@ export default function DetayEkrani({ route }) {
       <Text style={styles.satir}>
         {'En yakın il: ' + deprem.location_properties.closestCity.name}
       </Text>
+
+      <Button
+        title={kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+        onPress={dugmeyeBasildi}
+      />
     </ScrollView>
   );
 }
