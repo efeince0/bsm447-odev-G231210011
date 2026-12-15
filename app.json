@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "bsm447-odev-G231210011",
-    "slug": "bsm447-odev-G231210011",
+    "name": "Deprem İzleyici – Efe",
+    "slug": "deprem-izleyici-g231210011",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,18 +10,18 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.g231210011.deprem",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#B22222",
+        "foregroundImage": "./assets/android-icon-foreground.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      "expo-status-bar"
     ]
   }
 }
